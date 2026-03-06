@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Informática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: #1a3b5c;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: normal;
+        }
+
+        .carrinho-btn {
+            background: #1a3b5c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .carrinho-btn span {
+            background: white;
+            color: #1a3b5c;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .abas {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .aba {
+            padding: 10px 30px;
+            border: none;
+            background: #eee;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .aba.ativa {
+            background: #1a3b5c;
+            color: white;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .produto-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+            border: 1px solid #eee;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .produto-imagem {
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f4fc;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 4rem;
+            color: #1a3b5c;
+        }
+
+        .produto-card h3 {
+            margin: 10px 0;
+            color: #1a3b5c;
+            font-size: 1.1rem;
+        }
+
+        .produto-card .preco {
+            font-size: 1.5rem;
+            color: #27ae60;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .produto-card button {
+            background: #1a3b5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .produto-card button:hover {
+            background: #0f2a44;
+        }
+
+        .contatos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .contato-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .contato-icone {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: #1a3b5c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+        }
+
+        .btn-enviar {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .fechar {
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .carrinho-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .carrinho-item button {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .total {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .btn-finalizar {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .rodape {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #666;
+        }
+
+        .conteudo-aba {
+            display: none;
+        }
+
+        .conteudo-aba.ativo {
+            display: block;
+        }
+        
+        .notificacao {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Click Informática</h1>
+                <h2>Produtos da Loja</h2>
+            </div>
+            <div class="carrinho-btn" onclick="abrirCarrinho()">
+                🛒 Carrinho <span id="carrinho-contador">0</span>
+            </div>
+        </div>
+
+        <div class="abas">
+            <button class="aba ativa" onclick="mudarAba('produtos', this)">🛍️ Produtos</button>
+            <button class="aba" onclick="mudarAba('contatos', this)">📞 Contatos</button>
+        </div>
+
+        <!-- Aba Produtos -->
+        <div class="conteudo-aba ativo" id="aba-produtos">
+            <div class="produtos-grid" id="produtos-grid">
+                <!-- JS vai inserir aqui -->
+            </div>
+        </div>
+
+        <!-- Aba Contatos -->
+        <div class="conteudo-aba" id="aba-contatos">
+            <div class="contatos-grid">
+                <div>
+                    <div class="contato-item">
+                        <div class="contato-icone">📍</div>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>Rua Antero de Quental, 706 - PT</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-icone">📞</div>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>+351 921 444 987</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-icone">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contato@clickinfo.pt</p>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-icone">⏰</div>
+                        <div>
+                            <h4>Horário</h4>
+                            <p>Seg-Sex, 9h-18h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Envie Mensagem</h3>
+                    <form onsubmit="enviarMensagem(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Seu email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Sua mensagem" required></textarea>
+                        </div>
+                        <button class="btn-enviar">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="rodape">
+            📦 8 produtos disponíveis
+        </div>
+    </div>
+
+    <!-- Modal Carrinho -->
+    <div class="modal" id="modal-carrinho">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Seu Carrinho</h3>
+                <span class="fechar" onclick="fecharCarrinho()">×</span>
+            </div>
+            <div id="carrinho-itens"></div>
+            <div class="total" id="carrinho-total">Total: €0</div>
+            <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        // Produtos com ícones (emoji)
+        const produtos = [
+            { nome: "HD EXTERNO 1TB", preco: 150, icone: "💾" },
+            { nome: "FONE DE OUVIDO", preco: 150, icone: "🎧" },
+            { nome: "MOUSE GAMER", preco: 150, icone: "🖱️" },
+            { nome: "BATERIA", preco: 150, icone: "🔋" },
+            { nome: "IMPRESSORA", preco: 150, icone: "🖨️" },
+            { nome: "TECLADO MECÂNICO", preco: 150, icone: "⌨️" },
+            { nome: "GABINETE", preco: 150, icone: "🖥️" },
+            { nome: "CÂMERA", preco: 150, icone: "📷" }
+        ];
+
+        let carrinho = [];
+
+        // Elementos
+        const produtosGrid = document.getElementById('produtos-grid');
+        const carrinhoItens = document.getElementById('carrinho-itens');
+        const carrinhoTotal = document.getElementById('carrinho-total');
+        const carrinhoContador = document.getElementById('carrinho-contador');
+        const modalCarrinho = document.getElementById('modal-carrinho');
+
+        // Mostrar produtos
+        function mostrarProdutos() {
+            produtosGrid.innerHTML = produtos.map(p => `
+                <div class="produto-card">
+                    <div class="produto-imagem">
+                        ${p.icone}
+                    </div>
+                    <h3>${p.nome}</h3>
+                    <div class="preco">€${p.preco}</div>
+                    <button onclick="adicionarAoCarrinho('${p.nome}', ${p.preco})">Comprar</button>
+                </div>
+            `).join('');
+        }
+
+        // Adicionar ao carrinho
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            atualizarCarrinho();
+            
+            const notificacao = document.createElement('div');
+            notificacao.className = 'notificacao';
+            notificacao.textContent = '✅ Produto adicionado!';
+            document.body.appendChild(notificacao);
+            
+            setTimeout(() => {
+                notificacao.remove();
+            }, 2000);
+        }
+
+        // Remover do carrinho
+        function removerDoCarrinho(index) {
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        // Atualizar carrinho
+        function atualizarCarrinho() {
+            carrinhoContador.textContent = carrinho.length;
+
+            if (carrinho.length === 0) {
+                carrinhoItens.innerHTML = '<p style="text-align:center; padding:20px;">🛒 Carrinho vazio</p>';
+            } else {
+                carrinhoItens.innerHTML = carrinho.map((item, index) => `
+                    <div class="carrinho-item">
+                        <span>${item.nome} - €${item.preco}</span>
+                        <button onclick="removerDoCarrinho(${index})">×</button>
+                    </div>
+                `).join('');
+            }
+
+            const total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+            carrinhoTotal.textContent = `Total: €${total}`;
+        }
+
+        // Carrinho
+        function abrirCarrinho() {
+            modalCarrinho.classList.add('active');
+        }
+
+        function fecharCarrinho() {
+            modalCarrinho.classList.remove('active');
+        }
+
+        function finalizarCompra() {
+            if (carrinho.length === 0) {
+                alert('Carrinho vazio!');
+                return;
+            }
+            
+            const total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+            alert(`✅ Compra finalizada!\nTotal: €${total}\nObrigado!`);
+            carrinho = [];
+            atualizarCarrinho();
+            fecharCarrinho();
+        }
+
+        // Abas
+        function mudarAba(aba, elemento) {
+            document.querySelectorAll('.aba').forEach(btn => btn.classList.remove('ativa'));
+            elemento.classList.add('ativa');
+            
+            document.querySelectorAll('.conteudo-aba').forEach(c => c.classList.remove('ativo'));
+            document.getElementById(`aba-${aba}`).classList.add('ativo');
+        }
+
+        // Contato
+        function enviarMensagem(event) {
+            event.preventDefault();
+            alert('📬 Mensagem enviada!');
+            event.target.reset();
+        }
+
+        // Fechar modal clicando fora
+        modalCarrinho.addEventListener('click', (e) => {
+            if (e.target === modalCarrinho) fecharCarrinho();
+        });
+
+        // Iniciar
+        mostrarProdutos();
+    </script>
+</body>
+</html>
